@@ -8,4 +8,5 @@ coverage/
 *.log
 .npmrc
 .DS_Store
-report.*
+report.html
+report.json
