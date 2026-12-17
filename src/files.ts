@@ -46,7 +46,14 @@ export async function inventory(
     links = 0;
   async function walk(rel: string): Promise<void> {
     try {
-      for await (const entry of await opendir(join(root, rel))) {
+      const directory = join(root, rel);
+      // On Windows, Node 20 can report junctions as directories in opendir().
+      // Check the entry itself before opening it, without following its target.
+      if (rel && (await lstat(directory)).isSymbolicLink()) {
+        links++;
+        return;
+      }
+      for await (const entry of await opendir(directory)) {
         const name = entry.name,
           path = rel ? rel + "/" + name : name;
         if (

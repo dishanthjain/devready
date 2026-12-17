@@ -130,6 +130,19 @@ it("does not follow links or traverse excluded directories", async () => {
   expect((await scan(root, ["internal/"])).files).toBe(0);
   await expect(scan(join(root, "linked"))).rejects.toThrow();
 });
+it("reads nested files but skips a junction to another project", async () => {
+  const root = fixture();
+  const outside = fixture({ data: "password=" + fake });
+  const nested = join(root, "nested folder");
+  mkdirSync(nested);
+  writeFileSync(join(nested, "notes.txt"), "ordinary text");
+  symlinkSync(outside, join(nested, "linked"), "junction");
+
+  const report = await scan(root);
+  expect(report.files).toBe(1);
+  expect(check(report, "security.literal").status).toBe("passed");
+  expect(check(report, "coverage").explanation).toContain("1 links ignored");
+});
 it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
   "reports inaccessible files",
   async () => {
