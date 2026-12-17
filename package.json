@@ -1,0 +1,48 @@
+{
+  "name": "devready",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "An open-source CLI tool that audits developer projects for security, configuration, documentation and deployment readiness.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dishanthjain/devready.git"
+  },
+  "homepage": "https://github.com/dishanthjain/devready#readme",
+  "bugs": "https://github.com/dishanthjain/devready/issues",
+  "keywords": [
+    "cli",
+    "security",
+    "project-health",
+    "developer-tools"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "devready": "dist/cli.js"
+  },
+  "files": [
+    "dist/*.js"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('dist/cli.js',0o755)\"",
+    "test": "npm run build && vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "ignore": "^7.0.18",
+    "ora": "^8.2.0",
+    "semver": "^7.8.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/semver": "^7.8.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
