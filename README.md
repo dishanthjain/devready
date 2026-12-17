@@ -1,4 +1,4 @@
-# DevReady
+# devready
 
 **Know your project before you ship it.**
 
